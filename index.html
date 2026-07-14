@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="./img/logo 2.jpeg" type="image/x-icon">
+<title>Diamond Muslimah Apparel — Made to Measure</title>
+<meta name="description" content="Bespoke abayas and modest wear, hand-finished in Ikorodu, Lagos. Save your measurements, browse the collection, and book a fitting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="thread-spine">
+  <svg viewBox="0 0 20 100" preserveAspectRatio="none">
+    <path id="thread-line-bg" d="M10,0 C 4,120 16,240 10,360 C 4,480 16,600 10,720 C 4,840 16,960 10,1080" vector-effect="non-scaling-stroke"/>
+    <path id="thread-line-fg" d="M10,0 C 4,120 16,240 10,360 C 4,480 16,600 10,720 C 4,840 16,960 10,1080" vector-effect="non-scaling-stroke"/>
+  </svg>
+</div>
+
+<header>
+  <nav class="wrap">
+    <a href="#hero" class="brandmark">
+      <span class="glyph">D&nbsp;|&nbsp;M</span>
+      <span class="full">Diamond Muslimah<br>Apparel</span>
+    </a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#measurements">Measurements</a></li>
+      <li><a href="#booking">Book a Fitting</a></li>
+      <li><a href="#footer-contact">Contact</a></li>
+    </ul>
+    <a href="#booking" class="nav-cta">Book a Fitting</a>
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+</header>
+
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner wrap">
+    <div class="hero-crest"><img src="./img/logo 2.jpeg" alt="Diamond Muslimah Apparel crest"></div>
+    <p class="eyebrow" style="color:var(--gold-soft)">Ikorodu, Lagos — Made to Measure</p>
+    <h1 style="margin-top:16px;">Every seam,<br><em>a quiet diamond.</em></h1>
+    <p class="hero-sub">Bespoke abayas and modest wear, hand-finished thread by thread. Save your measurements once, and we cut every future piece to fit you — not the mannequin.</p>
+    <div class="hero-ctas">
+      <a href="#collection" class="btn btn-solid">View the Collection</a>
+      <a href="#booking" class="btn btn-outline">Book a Fitting</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="stem"></span></div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <p class="about-quote">"We don't dress a mannequin. We dress you, every pleat pinned, every braid looped, every pearl placed for a body only you know."</p>
+    <span class="about-attrib">— The Diamond Muslimah Apparel Atelier</span>
+  </div>
+</section>
+
+<section id="collection">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Collection</p>
+      <h2>Hand-braided, thoughtfully cut</h2>
+      <p>Every piece is finished in-house — braided pearl trims, considered drape, and silhouettes built for movement and modesty in equal measure. Search or filter to find your next piece.</p>
+    </div>
+
+    <div class="search-row reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a1512" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="styleSearch" placeholder="Search styles — e.g. 'lilac', 'zip', 'braid'">
+    </div>
+
+    <div class="filter-bar reveal" id="filterBar">
+      <button class="chip active" data-filter="all">All Pieces</button>
+      <button class="chip" data-filter="abaya">Abaya</button>
+      <button class="chip" data-filter="dress">Dress</button>
+      <button class="chip" data-filter="lilac">Lilac</button>
+      <button class="chip" data-filter="wine">Wine &amp; Taupe</button>
+      <button class="chip" data-filter="slate">Slate</button>
+      <button class="chip" data-filter="pearl-trim">Pearl Trim</button>
+    </div>
+
+    <div class="grid-collection" id="collectionGrid"></div>
+    <p class="empty-state" id="emptyState">No pieces match just yet — try another search or filter.</p>
+  </div>
+</section>
+
+<section id="measurements">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Your Measurements</p>
+      <h2>Save your fit, once</h2>
+      <p>Record your measurements in centimetres and keep them saved on this device. When you book a fitting, simply select a saved profile instead of measuring again.</p>
+    </div>
+
+    <div class="measure-layout">
+      <div class="panel reveal">
+        <h3 id="formTitle">Add a Measurement Profile</h3>
+        <form id="measureForm">
+          <input type="hidden" id="profileId">
+          <div class="field-grid">
+            <div class="field full">
+              <label for="mName">Profile Name</label>
+              <input type="text" id="mName" placeholder="e.g. My Measurements, Sister's Eid Dress" required>
+            </div>
+            <div class="field"><label for="mBust">Bust (cm)</label><input type="number" step="0.1" id="mBust" placeholder="e.g. 96" required></div>
+            <div class="field"><label for="mWaist">Waist (cm)</label><input type="number" step="0.1" id="mWaist" placeholder="e.g. 78" required></div>
+            <div class="field"><label for="mHip">Hip (cm)</label><input type="number" step="0.1" id="mHip" placeholder="e.g. 104" required></div>
+            <div class="field"><label for="mShoulder">Shoulder Width (cm)</label><input type="number" step="0.1" id="mShoulder" placeholder="e.g. 38"></div>
+            <div class="field"><label for="mSleeve">Sleeve Length (cm)</label><input type="number" step="0.1" id="mSleeve" placeholder="e.g. 58"></div>
+            <div class="field"><label for="mBodice">Neck to Waist (cm)</label><input type="number" step="0.1" id="mBodice" placeholder="e.g. 42"></div>
+            <div class="field"><label for="mLength">Full Length (cm)</label><input type="number" step="0.1" id="mLength" placeholder="e.g. 140"></div>
+            <div class="field"><label for="mArm">Arm Circumference (cm)</label><input type="number" step="0.1" id="mArm" placeholder="e.g. 30"></div>
+            <div class="field full">
+              <label for="mNotes">Notes for the Tailor</label>
+              <textarea id="mNotes" rows="3" placeholder="Fit preferences, fabric notes, anything we should know"></textarea>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button type="submit" class="btn btn-solid" id="saveProfileBtn">Save Profile</button>
+            <button type="button" class="btn btn-outline" id="clearFormBtn">Clear Form</button>
+          </div>
+        </form>
+        <p class="note">Measurements are saved privately in this browser only — we never see them until you attach a profile to a booking below.</p>
+      </div>
+
+      <div class="panel reveal">
+        <h3>Saved Profiles</h3>
+        <div class="profile-list" id="profileList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Book a Fitting</p>
+      <h2>Reserve your piece</h2>
+      <p>Tell us what you'd like and when. We'll confirm your fitting or delivery window by phone or email within 24 hours.</p>
+    </div>
+
+    <div class="booking-shell reveal">
+      <form id="bookingForm">
+        <div class="field-grid">
+          <div class="field"><label for="bName">Full Name</label><input type="text" id="bName" name="name" required></div>
+          <div class="field"><label for="bPhone">Phone Number</label><input type="tel" id="bPhone" name="phone" required></div>
+          <div class="field full"><label for="bEmail">Email Address</label><input type="email" id="bEmail" name="email" required></div>
+          <div class="field"><label for="bStyle">Style</label>
+            <select id="bStyle" name="style" required>
+              <option value="">Choose a style</option>
+              <option>Amethyst Braid Abaya</option>
+              <option>Taupe &amp; Wine Twirl Dress</option>
+              <option>Slate Charm Abaya</option>
+              <option>Custom Design</option>
+            </select>
+          </div>
+          <div class="field"><label for="bDate">Preferred Fitting Date</label><input type="date" id="bDate" name="preferred_date" required></div>
+          <div class="field full"><label for="bProfile">Measurement Profile</label>
+            <select id="bProfile" name="measurement_profile">
+              <option value="">I'll provide measurements at fitting</option>
+            </select>
+          </div>
+          <div class="field full"><label for="bColor">Colour / Fabric Preference</label><input type="text" id="bColor" name="color_preference" placeholder="e.g. Lilac crepe, matte finish"></div>
+          <div class="field full"><label for="bNotes">Additional Notes</label><textarea id="bNotes" name="notes" rows="4" placeholder="Occasion, delivery timeline, styling requests..."></textarea></div>
+        </div>
+        <input type="hidden" name="_subject" value="New Fitting Reservation — Diamond Muslimah Apparel">
+        <div class="submit-row">
+          <button type="submit" class="submit-btn" id="submitBtn">Send Reservation</button>
+        </div>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+      <p class="booking-alt">Prefer to reach us directly? <a href="#" id="mailtoFallback">Email your reservation instead</a></p>
+    </div>
+  </div>
+</section>
+
+<footer id="footer-contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="./img/logo 2.jpeg" alt="Diamond Muslimah Apparel" style="width:56px; height:auto; border-radius:50%; border:1px solid var(--gold-soft); background:var(--cream); padding:6px; margin-bottom:12px;">
+        <p style="margin-top:0; max-width:280px;">Diamond Muslimah Apparel is a made-to-measure modest fashion atelier based in Ikorodu, Lagos <br> Hand-finished abayas and occasion wear, cut to fit the woman, not the rack.</p>
+      </div>
+      <div>
+        <h4>Visit &amp; Contact</h4>
+        <p>Ikorodu, Lagos State, Nigeria</p>
+        <a href="mailto:abosede600@gmail.com">abosede600@gmail.com</a>
+        <a href="#booking">Book a fitting online</a>
+        <a href="https://www.tiktok.com/@basheerah_diamond?_r=1&_d=f0da5chkjh37bk&sec_uid=MS4wLjABAAAAD_NW55WSuvl-yGPbFhs2QPWDa-6eo2JXVfxXJZRfVKdciKsnFqhXD-rykpHjpvXg&share_author_id=7339265650303009798&sharer_language=en&source=h5_m&u_code=eckhbae4h3id2b&item_author_type=1&utm_source=copy&tt_from=copy&enable_checksum=1&utm_medium=ios&share_link_id=DD97E654-03A2-4F95-9D23-51CDA5600A76&user_id=7339265650303009798&sec_user_id=MS4wLjABAAAAD_NW55WSuvl-yGPbFhs2QPWDa-6eo2JXVfxXJZRfVKdciKsnFqhXD-rykpHjpvXg&social_share_type=4&ug_btm=b0,b0&utm_campaign=client_share&share_app_id=1233">TikTok</a>
+        <a href="https://www.instagram.com/basheerah_diamond_muslimah?igsh=MWs1NWE5NXFxMzRocQ%3D%3D&utm_source=qr">Instagram</a>
+        <a href="https://wa.me/qr/WYLZRXC775MUB1">Whatsapp</a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#collection">The Collection</a>
+        <a href="#measurements">Save Measurements</a>
+        <a href="#about">Our Story</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Diamond Muslimah Apparel. All rights reserved.</span>
+      <span>Modesty, Made to Measure.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="note.js"></script>
+</body>
+</html>
